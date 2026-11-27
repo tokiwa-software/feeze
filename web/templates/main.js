@@ -213,7 +213,7 @@ function mylogin()
   {
     var u = null;
     if (this.responseText == "not logged in")
-    { // this is the status afer '/logout', should not happen here.
+    { // this is the status after '/logout', should not happen here.
       alert("Not logged in.");
     }
     else if (this.responseText == "failed")

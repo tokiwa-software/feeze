@@ -9,21 +9,21 @@ href="https://github.com/tokiwa-software/feeze/releases">feeze
 releases</a>.</p>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>file</th>
 <th>intended for</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>feeze-VERSION-ARCH.deb</code></td>
 <td>Debian, Ubuntu and derivatives</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>feeze-VERSION-ARCH.rpm</code></td>
 <td>Fedora, RHEL, openSUSE and derivatives</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>feeze-VERSION-ARCH.tar.gz</code></td>
 <td>any other distribution, no root needed</td>
 </tr>
@@ -58,8 +58,8 @@ built for <code>amd64</code>, you will have to use</p>
 <pre><code># tar zxf feeze-0.001-amd64.tar.gz</code></pre>
 <p>The result will be a directory with a name like
 <code>feeze-VERSION-ARCH</code>, so in our example of version
-<code>0.001</code> build for <code>amd64</code> the directory name
-will be <code>feeze-0.001-amd64</code>.</p>
+<code>0.001</code> built for <code>amd64</code> the directory name will
+be <code>feeze-0.001-amd64</code>.</p>
 <h3 id="required-dependencies">Required Dependencies</h3>
 <p>To run feeze, you will need to install</p>
 <ul>
@@ -89,13 +89,13 @@ until an exact GC is available.</p></li>
 <h2 id="feeze-control-window">Feeze Control Window</h2>
 <p>Once started, the feeze control window is opened.</p>
 <p><img src="images/control_window.png" alt="sample control window" width="638" /></p>
-<p>This window provides controls to start the feeze record, to configure
-the communication and recording, to start and stop recording and to open
-a scheduler data window.</p>
+<p>This window provides controls to start the feeze recorder, to
+configure the communication and recording, to start and stop recording
+and to open a scheduler data window.</p>
 <h3 id="starting-the-feeze-recorder">Starting the feeze recorder</h3>
 <p>Before you can start recording scheduler events, you will have to
 start the <code>feeze_recorder</code> with superuser privileges. You can
-do this using the <code>start local recoder</code> button, a prompt for
+do this using the <code>start local recorder</code> button. A prompt for
 your password will appear. Note that you will need the rights to perform
 <code>sudo</code> for this.</p>
 <p>NYI: UNDER DEVELOPMENT: Currently, the feeze recorder must run on the
@@ -108,8 +108,8 @@ installation</h3>
 points that were added to the Fuzion source code using base module
 features <code>fuzion.runtime.trace(col u8, msg String)</code> and
 <code>fuzion.runtime.trace(msg String)</code>. To use these, trace
-points must be set in the fuzion’s runtime library. For this to work,
-the path to the Fuzion installation must be given via the button
+points must be set in Fuzion’s runtime library. For this to work, the
+path to the Fuzion installation must be given via the button
 <code>Fuzion home directory</code>.</p>
 <h3 id="configuring-shared-memory-communication">Configuring shared
 memory communication</h3>
@@ -124,7 +124,7 @@ thread interactions or user trace events. The
 of this shared memory. Once a recording has reached this size, the
 recording will stop.</p>
 <p>Note that overwriting the data in the shared memory file, e.g., by
-re-starting the recorder while the date from an earlier trace is being
+re-starting the recorder while the data from an earlier trace is being
 displayed, may result in corrupting the displayed data.</p>
 <h3 id="recording-scheduling-data">Recording Scheduling Data</h3>
 <p>The <code>record</code> button or the key combination
@@ -166,12 +166,12 @@ vs. cumulative user / process / thread views</h3>
 the amount of data displayed, there are cumulative views per user, per
 process (NYI: UNDER DEVELOPMENT) and per thread as follows:</p>
 <h4 id="cumulative-per-user-view">cumulative per-user view</h4>
-<p>Originally, the scheduling data window it will display cumulative
-date per user. In this cumulative view, all processes and threads for
-one user will be collapsed into a single line. E.g., for the root user,
-the cumulative view may look like this:</p>
+<p>Originally, the scheduling data window will display cumulative data
+per user. In this cumulative view, all processes and threads for one
+user will be collapsed into a single line. E.g., for the root user, the
+cumulative view may look like this:</p>
 <p><img src="images/scheduling_data_window_cumulative_root.png" alt="sample scheduling data window showing cumulative root user" width="569" /></p>
-<p>Here, a single horizontal line is labeled <code>all root</code> shows
+<p>Here, a single horizontal line labeled <code>all root</code> shows
 the cumulative activity for user <code>root</code>.</p>
 <p>To graphically distinguish users easily, the background color
 alternates between lilac and blue for different users.</p>
@@ -179,7 +179,7 @@ alternates between lilac and blue for different users.</p>
 <p>NYI: UNDER DEVELOPMENT: It is planned to expand the GUI to show
 cumulative scheduling data for each process.</p>
 <p>To graphically distinguish processes easily, the background color
-user for processes alternates between different shades of the underlying
+used for processes alternates between different shades of the underlying
 user color.</p>
 <h4 id="per-thread-view">per-thread view</h4>
 <p>Using the small button on the left of a user</p>
@@ -190,9 +190,9 @@ user color.</p>
 threads:</p>
 <p><img src="images/scheduling_data_window_threads_root.png" alt="sample scheduling data window showing threads collapse user button" width="570" /></p>
 <p>Each thread will be shown as one horizontal line.</p>
-<p>Note the the <code>feeze_recorder</code> process and thread will also
-be shown, this is the process that collects and stores the scheduling
-data.</p>
+<p>Note that the <code>feeze_recorder</code> process and thread will
+also be shown. This is the process that collects and stores the
+scheduling data.</p>
 <h3 id="time-resolution-and-thread-collapsing">Time resolution and
 thread collapsing</h3>
 <p>You can expand and compress the time resolution using the left or
@@ -204,7 +204,7 @@ the left mouse button, you can drag the displayed area.</p>
 reduce the space taken by inactive threads and processes such that more
 active threads and processes fit on the visible area:</p>
 <p><img src="images/scheduling_data_window_threads_collapsed.png" alt="sample scheduling data window showing collapsed threads" width="792" /></p>
-<p>Here, only processes <code>Xwaylend</code>, <code>firefox</code>,
+<p>Here, only processes <code>Xwayland</code>, <code>firefox</code>,
 <code>gimp</code>, and <code>Isolated Web Co (Isolate)</code> are shown
 in detail, while threads of other processes are collapsed to thin
 horizontal lines.</p>
@@ -228,7 +228,7 @@ running on a CPU.</p></li>
 using blue arrows from the thread performing the state change to the
 affected thread.</p>
 <p>If thread state changes occur too frequently to be displayed at the
-current time resolutions, the state changes will not be drawn but
+current time resolution, the state changes will not be drawn but
 collapsed into dark green areas. These dark green areas illustrate that
 you need to expand the time resolution here to see what is actually
 happening:</p>
@@ -269,9 +269,9 @@ one step / repeatedly</p></li>
 <h4 id="zoom">Zoom</h4>
 <p>Zoom helps to increase or shrink the size of the overall displayed
 graph. This helps to get the best compromise between readability and
-amount of data displayed on the screen. Note that zooming in our out
-does not change the detail of information that is shown, it only changes
-the size of the graphical elements.</p>
+amount of data displayed on the screen. Note that zooming in or out does
+not change the detail of information that is shown, it only changes the
+size of the graphical elements.</p>
 <ul>
 <li><p><kbd>Shift</kbd> + <kbd>Left Mouse Button</kbd> click/hold: zoom
 in one step / repeatedly</p></li>
@@ -297,4 +297,4 @@ Window Keyboard shortcuts</h3>
 <li><p><kbd>F11</kbd> toggle fullscreen</p></li>
 </ul>
 <p>Have fun!</p>
-<!--  LocalWords:  img src feeze eBPF zxf dev OpenJDK libgc Boehm Demers GC NYI Weiser's Fuzion recoder sudo fuzion msg fuzion's Xwaylend firefox wakesup Ctrl  -->
+<!--  LocalWords:  img src feeze eBPF zxf dev OpenJDK libgc Boehm Demers GC NYI Weiser's Fuzion sudo fuzion msg Fuzion's Xwayland firefox wakesup Ctrl  -->

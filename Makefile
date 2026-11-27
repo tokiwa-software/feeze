@@ -204,7 +204,7 @@ $(FEEZE_GENERATED_TEXTS_JAVA): $(FEEZE_SRC_JAVA)/dev/feeze/Texts.java.in $(BUILD
 	grep -Pzo '<h. id="configuring-shared-memory-communication">[\s\S]*?(?=<h)' $(BUILD_DIR)/manual/index.html >$(TTTMP) && sed -i -e "s~--SHARED_MEM_TOOLTIP--~cat $(TTTMP)~e"  $@
 	rm $(TTTMP)
 
-# run the GUI. NYI: to be replaced by fuzion implementation, make taret run_control
+# run the GUI. NYI: to be replaced by fuzion implementation, make target run_control
 run: $(BUILD_DIR)/bin/feeze $(BUILD_DIR)/bin/feeze_desktop $(BUILD_DIR)/bin/$(RECORDER_BIN)
 	./$^
 

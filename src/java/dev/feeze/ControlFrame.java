@@ -153,7 +153,7 @@ public class ControlFrame extends JFrame
 
     javax.swing.SwingUtilities.invokeLater(()->
       {
-        var fzHomeDirLabel = new JLabel("Fuziom home directory:");
+        var fzHomeDirLabel = new JLabel("Fuzion home directory:");
         _fuzionHomeDir = new JTextField(System.getenv("FUZION_HOME") instanceof String str ? str :
                                         System.getenv("HOME")        instanceof String str ? str + "/fuzion/work/build"  // NYI: hard-coded for fridi's setup...
                                                                                            : "");

@@ -51,7 +51,7 @@ import dev.flang.util.ANY;
 
 
 /**
- * FeezeToolTip is a JToolTip used to diplay thread detail information
+ * FeezeToolTip is a JToolTip used to display thread detail information
  * in a SchedulingPanorama.
  *
  * @author Fridtjof Siebert (siebert@tokiwa.software)
@@ -98,11 +98,11 @@ class FeezeToolTip extends JToolTip
 
     var tooltipBorder = UIManager.getBorder("ToolTip.border");
     var tooltipFont   = UIManager.getFont("ToolTip.font");
-    var tooltiFontBold = tooltipFont.deriveFont(Font.BOLD);
+    var tooltipFontBold = tooltipFont.deriveFont(Font.BOLD);
     _renderer.setBorder(new CompoundBorder(tooltipBorder,new EmptyBorder(2,2,2,2)));
     _renderer.setLayout(new GridLayout(0,1));
 
-    _nameLabel.setFont(tooltiFontBold);
+    _nameLabel.setFont(tooltipFontBold);
     _renderer.add(_nameLabel);
 
     _stateLabel.setFont(tooltipFont);

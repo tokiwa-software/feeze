@@ -56,7 +56,7 @@ public abstract class Panorama extends JPanel
 
 
   /*
-   * The frame is an area outside of the actual Panarama that permits scrolling
+   * The frame is an area outside of the actual Panorama that permits scrolling
    * a bit outside of the data, e.g., to read text labels that extend outside of
    * the area:
 
@@ -203,9 +203,9 @@ public abstract class Panorama extends JPanel
   /**
    * Create Panorama using given buttons for x-compression and zoom.
    *
-   * @param compress button to compress horizonally, may be null.
+   * @param compress button to compress horizontally, may be null.
    *
-   * @param expand button to expand horizonally, may be null.
+   * @param expand button to expand horizontally, may be null.
    *
    * @param zoomIn button to enlarge, may be null.
    *
@@ -409,8 +409,8 @@ public abstract class Panorama extends JPanel
     // increment used for arrow buttons and mouse wheel.
     //
     // NYI: IMPROVEMENT: instead of hard coding this, would be better to make
-    // this dependend on the window size and, e.g., always use 1/10th of the
-    // window width or height, resp., as the increment. Tis should then be
+    // this dependent on the window size and, e.g., always use 1/10th of the
+    // window width or height, resp., as the increment. This should then be
     // updated dynamically on a window resize event.
     res.getVerticalScrollBar  ().setUnitIncrement(64);
     res.getHorizontalScrollBar().setUnitIncrement(64);
@@ -452,7 +452,7 @@ public abstract class Panorama extends JPanel
 
   /**
    * record the current position before the display is scaled.  This must be
-   * overwritten for data areas that do not scale lineary to record the the
+   * overridden for data areas that do not scale linearly to record the
    * position in the data at posx/posy.  After rescaling, the new position of
    * this data is requested via recallX() and recallY().
    *
@@ -515,7 +515,7 @@ public abstract class Panorama extends JPanel
 
 
   /**
-   * dataWidth the current width of whe whole panorama in pixels, excluding the
+   * dataWidth the current width of the whole panorama in pixels, excluding the
    * frame.
    *
    * @return current width.
@@ -524,7 +524,7 @@ public abstract class Panorama extends JPanel
 
 
   /**
-   * dataHeight the current height of whe whole panorama in pixels, excluding the
+   * dataHeight the current height of the whole panorama in pixels, excluding the
    * frame.
    *
    * @return current height.

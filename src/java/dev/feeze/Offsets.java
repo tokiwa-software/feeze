@@ -28,10 +28,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>
 package dev.feeze;
 
 /*
- * interace that defined offsets in the shared data created by the
- * `feeze_recorder` and defined in `src/c/feeze_recorder.c`.
+ * interface that defines offsets in the shared data created by the
+ * `feeze_recorder` and defined in `src/c/feeze_record.c`.
  *
- * NYI: this should best be generated form the C code!
+ * NYI: this should best be generated from the C code!
  */
 public interface Offsets
 {
