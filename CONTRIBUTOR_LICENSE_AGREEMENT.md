@@ -32,7 +32,7 @@ Subject to the terms and conditions of this agreement, you hereby grant to us a 
 
 ### 2.2 Moral rights
 
-You may add your name to the attribution mechanism customary used in the materials you contribute to, such as the header of the source code files of your contribution, and we will respect this attribution when using your contribution. Other moral rights are waived as to the extent legally permitted.
+You may add your name to the attribution mechanism customarily used in the materials you contribute to, such as the header of the source code files of your contribution, and we will respect this attribution when using your contribution. Other moral rights are waived to the extent legally permitted.
 
 ### 2.3 Copyright license back to You
 
@@ -52,7 +52,7 @@ You reserve the right to revoke the patent license stated in section 3.1 if we m
 
 We agree to (sub)license the contribution only under the terms of any license the Free Software Foundation classifies as Free Software License or which are approved by the Open Source Initiative as Open Source licenses, at our option among the foregoing licenses.
 
-In addition, we may use the following licenses for documentation in the contribution: FreeBSD Documentation License, any version of the GNU Free Documentation License (FDL), Open Content License, Open Directory License, Open Publication License, Public Documentation License, or any Creative Commons license (including any right to adopt any future version of a license).We agree to license patents owned or controlled by you only to the extent necessary to (sub)license your contribution(s) under the terms of any license the Free Software Foundation classifies as Free Software licenses or which are approved by the Open Source Initiative as Open Source licenses.
+In addition, we may use the following licenses for documentation in the contribution: FreeBSD Documentation License, any version of the GNU Free Documentation License (FDL), Open Content License, Open Directory License, Open Publication License, Public Documentation License, or any Creative Commons license (including any right to adopt any future version of a license). We agree to license patents owned or controlled by you only to the extent necessary to (sub)license your contribution(s) under the terms of any license the Free Software Foundation classifies as Free Software licenses or which are approved by the Open Source Initiative as Open Source licenses.
 
 The foregoing sentences in this Section 4 do not apply to any materials that contain, are based on, combine, or modify, or are derived from, your contribution. With respect to such materials, we are entirely free to choose a license for (sub-)licensing.
 

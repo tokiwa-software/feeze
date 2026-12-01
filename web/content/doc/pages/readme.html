@@ -11,9 +11,9 @@ throughput.</p>
 <h2 id="screenshot">Screenshot</h2>
 <p>A picture says more than a thousand words, so let’s start with a
 screenshot of a trace taken while a graphical Java application is
-running using wayland:</p>
+running using Wayland:</p>
 <p><img src="doc/images/scheduling_data_window.png" alt="sample scheduling data window" width="1105" /></p>
-<p>What we see on the left is a list of all threads group by users
+<p>What we see on the left is a list of all threads grouped by users
 (<code>fridi</code> is the user name here), processes and threads. The
 top shows the time axis in µsec resolution. Threads that are running are
 shown as thick green bars, threads that are waking up or ready to run
@@ -22,7 +22,7 @@ lines.</p>
 <p>Threads that are waking up blocked threads have a blue arrow from the
 waking thread pointing to the woken up thread.</p>
 <p>Threads that are not active in or around the displayed time interval
-are collapsed to thin lines such to it is easier to focus on the active
+are collapsed to thin lines so that it is easier to focus on the active
 threads.</p>
 <h2 id="logo">Logo</h2>
 <p>Still experimenting with logos, here are the current drafts</p>
@@ -39,7 +39,7 @@ threads.</p>
 as the end of a thread or rope</em>, which is what the tool is supposed
 to do with the threads running on your system.</p>
 <h3 id="definition-of-feeze-by-wiktionary">Definition of <a
-href="https://en.wiktionary.org/wiki/feeze">feeze by wiktionary</a></h3>
+href="https://en.wiktionary.org/wiki/feeze">feeze by Wiktionary</a></h3>
 <h4 id="etymology-3">Etymology 3</h4>
 <p>From Scots feeze, from Old Scots fize (“screw”, noun), from Dutch
 vijs (“screw”), from Middle Dutch vise (“screw, windlass, winch”), from
@@ -93,7 +93,7 @@ from markdown)</p></li>
 tools that can be started as follows:</p>
 <pre><code>&gt; make run</code></pre>
 <p>will start the graphical interface that will display the last
-recorded data. If not data is found, this will wait until some data was
+recorded data. If no data is found, this will wait until some data is
 recorded via</p>
 <pre><code>&gt; make run_recorder</code></pre>
 <p>which will record scheduling data using <code>sudo</code>, so you
@@ -112,7 +112,7 @@ properties</p>
 <ul>
 <li>thin Gray for inactive threads in and around the displayed area</li>
 <li>thin blue for ready or blocked threads</li>
-<li>think green for running threads</li>
+<li>thick green for running threads</li>
 <li>thick dark green for threads that switch between
 running/ready/blocked at a time scale below the displayed
 resolution</li>
@@ -145,7 +145,7 @@ auto-repeat</li>
 fonts too small</h4>
 <p>Feeze’s GUI uses the Java default font sizes. On some systems (e.g.,
 Fedora Linux 42 (Workstation Edition) with OpenJDK 25), the used font is
-too small. To fix this, you may edit the scrip <code>bin/feeze</code>
+too small. To fix this, you may edit the script <code>bin/feeze</code>
 and change the line</p>
 <pre><code>UI_SCALE=1.0</code></pre>
 <p>to, e.g.,</p>
@@ -156,4 +156,4 @@ original size.</p>
 change the font size but only the size of the thread bars and other
 graphical elements.</p>
 <p>Have fun!</p>
-<!--  LocalWords:  img src feeze eBPF wayland fridi wiktionary fize vijs vis vītis feezes feezing feezed recurse submodules NYI sudo cond pthread uncompress Feeze's OpenJDK -->
+<!--  LocalWords:  img src feeze eBPF Wayland fridi Wiktionary fize vijs vis vītis feezes feezing feezed recurse submodules NYI sudo cond pthread uncompress Feeze's OpenJDK -->

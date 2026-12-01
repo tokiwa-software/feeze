@@ -74,7 +74,7 @@ class SchedulingPanorama extends Panorama
 
 
   /**
-   * Verical lines are used to show tree of users, processes and threads.  This
+   * Vertical lines are used to show the tree of users, processes and threads.  This
    * gives the number of unzoomed pixels between these lines.  This value is
    * used to size decorations like the fold/unfold buttons.
    */
@@ -381,10 +381,10 @@ class SchedulingPanorama extends Panorama
    *
    * @param a an integer
    *
-   * @param b another integher
+   * @param b another integer
    *
    * @return a+b in case of no overflows, Integer.MIN_VALUE in case of
-   * underflow, Integer.MAX_VALUE in caes of overflow.
+   * underflow, Integer.MAX_VALUE in case of overflow.
    */
   int add(int a, int b)
   {
@@ -396,15 +396,15 @@ class SchedulingPanorama extends Panorama
 
 
   /**
-   * Saturating substraction. Will return Integer.MIN_VALUE/MAX_VALUE in case of
+   * Saturating subtraction. Will return Integer.MIN_VALUE/MAX_VALUE in case of
    * overflow.
    *
    * @param a an integer
    *
-   * @param b another integher
+   * @param b another integer
    *
    * @return a+b in case of no overflows, Integer.MIN_VALUE in case of
-   * underflow, Integer.MAX_VALUE in caes of overflow.
+   * underflow, Integer.MAX_VALUE in case of overflow.
    */
   int sub(int a, int b)
   {
@@ -432,7 +432,7 @@ class SchedulingPanorama extends Panorama
     relative_ns   nanoseconds since tracing recording started
     compressed_x  x coordinate taking current time compression into account
     zoomed_x      x coordinate taking current zoom factor into account
-    translated_x  x coordindate taking left gap translation into account
+    translated_x  x coordinate taking left gap translation into account
 
 
     horizontal conversion base functions:
@@ -495,13 +495,13 @@ class SchedulingPanorama extends Panorama
 
 
   /**
-   * Convert unzoomed x/y coordintate into zoomed coordinate
+   * Convert unzoomed x/y coordinate into zoomed coordinate
    */
   int    zoom            (int    xy          ) { return _zoom.zoom(xy);                        }
   double zoom            (double xy          ) { return _zoom.zoom(xy);                        }
 
   /**
-   * Convert zoomed x/y coordintate into unzoomed coordinate
+   * Convert zoomed x/y coordinate into unzoomed coordinate
    */
   int    unzoom          (int    xy          ) { return _zoom.unzoom(xy);                      }
   double unzoom          (double xy          ) { return _zoom.unzoom(xy);                      }
@@ -562,14 +562,14 @@ class SchedulingPanorama extends Panorama
 
 
   /**
-   * Minimun width of panorama data, used to make sure it does not
+   * Minimum width of panorama data, used to make sure it does not
    * accidentally disappear when dragging.
    */
   int MIN_PANORAMA_WIDTH   () { return (int) (8*gapEighth()); }
 
 
   /**
-   * Minimun height of panorama data, used to make sure it does not
+   * Minimum height of panorama data, used to make sure it does not
    * accidentally disappear when dragging.
    */
   int MIN_PANORAMA_HEIGHT   () { return (int) (8*gapEighth()); }
@@ -911,7 +911,7 @@ class SchedulingPanorama extends Panorama
 
   /**
    * For a given y coordinate, get the corresponding thread number. In case `y`
-   * lies betweend threads `ti` and `ti+1`, add the fraction of the in-between
+   * lies between threads `ti` and `ti+1`, add the fraction of the in-between
    * space that `y` is below `ti`.
    */
   double posy_to_thread(int y)
@@ -1062,8 +1062,8 @@ class SchedulingPanorama extends Panorama
 
 
   /**
-   * The blend in factor as returnd by blendInFactorRaw but for any first thread
-   * of a process, this is the max fator of all threads of this process to make
+   * The blend in factor as returned by blendInFactorRaw but for any first thread
+   * of a process, this is the max factor of all threads of this process to make
    * sure that the process name will be displayed.
    *
    * This gives a raw value for each thread without looking at other threads.
@@ -1090,7 +1090,7 @@ class SchedulingPanorama extends Panorama
   }
 
   /**
-   * Return the thread at the given y posisition.  Returns 0 if y is above all
+   * Return the thread at the given y position.  Returns 0 if y is above all
    * threads and numThreads() if it is below all threads.
    *
    * @param y an actual y coordinate.
@@ -1235,7 +1235,7 @@ class SchedulingPanorama extends Panorama
         case running       -> unknown;  // ready seems to make sense here, but
                                         // sometimes this leads to very long
                                         // ready at the beginning of recording,
-                                        // maybe wakup-tracepoints are lost?
+                                        // maybe wakeup tracepoints are lost?
                                         //
         case running_contd -> running;
         case waking        -> blocked;
@@ -1246,7 +1246,7 @@ class SchedulingPanorama extends Panorama
     }
 
     /**
-     * The width do draw this with
+     * The width to draw this with
      *
      * @param cpu true iff drawn in CPU display.
      */
@@ -1281,9 +1281,9 @@ class SchedulingPanorama extends Panorama
   }
 
 
-  static final boolean SUPRESS_ARROWS_WHEN_BLURRED = true;  // when set, blurred threads do not show any waking-arrows
+  static final boolean SUPPRESS_ARROWS_WHEN_BLURRED = true; // when set, blurred threads do not show any waking-arrows
 
-  static final boolean ONLY_ONE_ARROW_WHEN_BLURRED = true;  // when set, blurred threads will see at most one waking-arror
+  static final boolean ONLY_ONE_ARROW_WHEN_BLURRED = true;  // when set, blurred threads will see at most one waking-arrow
 
 
   /**
@@ -1323,9 +1323,9 @@ class SchedulingPanorama extends Panorama
   /**
    * Show when a thread or CPU is running along a horizontal line
    *
-   * @param g the raphics to draw to
+   * @param g the graphics to draw to
    *
-   * @param resource the FeezeThread of Cpu to show
+   * @param resource the FeezeThread or Cpu to show
    *
    * @param y the y coordinate of the horizontal line
    *
@@ -1391,7 +1391,7 @@ class SchedulingPanorama extends Panorama
             // draw arrow from thread that wakes up this thread to this thread:
             if (state == ThreadState.waking &&
                 !cpu &&
-                (!SUPRESS_ARROWS_WHEN_BLURRED || blurredState == BlurredState.plain           ) &&
+                (!SUPPRESS_ARROWS_WHEN_BLURRED || blurredState == BlurredState.plain           ) &&
                 (!ONLY_ONE_ARROW_WHEN_BLURRED || blurredState != BlurredState.blurredWithArrow) &&
                 arrowDrawnAtX < xl + zoom(2)
                 )
@@ -1491,8 +1491,8 @@ class SchedulingPanorama extends Panorama
 
                     for(var i = 0; i<numCpus(); i++)
                       {
-                        // NYI: CLEANUP: the basic logic for drawing and blurr
-                        // handling used here is repeated below for threads. Would
+                        // NYI: CLEANUP: the basic logic for drawing and blurring
+                        // used here is repeated below for threads. Would
                         // be nice to put this into a method or class and avoid
                         // duplication!
 
@@ -1907,7 +1907,7 @@ class SchedulingPanorama extends Panorama
     int _preferredHeight;
 
     /**
-     * Minimun height of Scale area, used to make sure it does not
+     * Minimum height of Scale area, used to make sure it does not
      * accidentally disappear when resizing.
      */
     int MIN_SCALA_HEIGHT() { return (int) (4*gapEighth()); }
@@ -1978,7 +1978,7 @@ class SchedulingPanorama extends Panorama
   {
 
     /**
-     * Minimun width of ThreadNames area, used to make sure it does not
+     * Minimum width of ThreadNames area, used to make sure it does not
      * accidentally disappear when resizing.
      */
     int MIN_THREADNAMES_WIDTH() { return (int) (4*gapEighth()); }
@@ -2225,13 +2225,13 @@ class SchedulingPanorama extends Panorama
   {
 
     /**
-     * Minimun width of topLeft area, used to make sure it does not accidentally
+     * Minimum width of topLeft area, used to make sure it does not accidentally
      * disappear when resizing.
      */
     int MIN_WIDTH() { return (int) (8*gapEighth()); }
 
     /**
-     * Minimun height of topLeft area, used to make sure it does not accidentally
+     * Minimum height of topLeft area, used to make sure it does not accidentally
      * disappear when resizing.
      */
     int MIN_HEIGHT() { return (int) (8*gapEighth()); }
@@ -2381,7 +2381,7 @@ class SchedulingPanorama extends Panorama
   @Override
   public int recallX()
   { // NYI: CLEANUP: rememberPosForScaling receives translated posx/posy, while
-    // recallX/recallY returns untranslated x/y posisiton. This should better
+    // recallX/recallY returns untranslated x/y position. This should better
     // both be the same!
     return nanos_to_zoom_x(_rememberedMiddleNs);
   }
@@ -2391,7 +2391,7 @@ class SchedulingPanorama extends Panorama
   @Override
   public int recallY()
   { // NYI: CLEANUP: rememberPosForScaling receives translated posx/posy, while
-    // recallX/recallY returns untranslated x/y posisiton. This should better
+    // recallX/recallY returns untranslated x/y position. This should better
     // both be the same!
     return thread_to_zoom_y(_rememberedMiddleThread);
   }

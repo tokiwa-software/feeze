@@ -14,11 +14,11 @@ it is also a goal to help to improve general throughput.
 ## Screenshot
 
 A picture says more than a thousand words, so let's start with a screenshot of a
-trace taken while a graphical Java application is running using wayland:
+trace taken while a graphical Java application is running using Wayland:
 
 <img src="doc/images/scheduling_data_window.png" alt="sample scheduling data window" width="1105" />
 
-What we see on the left is a list of all threads group by users (`fridi` is the
+What we see on the left is a list of all threads grouped by users (`fridi` is the
 user name here), processes and threads. The top shows the time axis in µsec
 resolution.  Threads that are running are shown as thick green bars, threads
 that are waking up or ready to run are thinner and blue while blocked threads
@@ -28,7 +28,7 @@ Threads that are waking up blocked threads have a blue arrow from the waking
 thread pointing to the woken up thread.
 
 Threads that are not active in or around the displayed time interval are
-collapsed to thin lines such to it is easier to focus on the active threads.
+collapsed to thin lines so that it is easier to focus on the active threads.
 
 ## Logo
 
@@ -44,7 +44,7 @@ The name was chosen for its Scots meaning _to untwist; to unravel, as the end of
 a thread or rope_, which is what the tool is supposed to do with the threads
 running on your system.
 
-### Definition of [feeze by wiktionary](https://en.wiktionary.org/wiki/feeze)
+### Definition of [feeze by Wiktionary](https://en.wiktionary.org/wiki/feeze)
 
 #### Etymology 3
 
@@ -104,7 +104,7 @@ Currently, there is no main control window, but two command line tools that can 
 
     > make run
 
-will start the graphical interface that will display the last recorded data. If not data is found, this will wait until some data was recorded via
+will start the graphical interface that will display the last recorded data. If no data is found, this will wait until some data is recorded via
 
     > make run_recorder
 
@@ -123,7 +123,7 @@ Each thread is displayed as a horizontal line with the following properties
 
 - thin Gray for inactive threads in and around the displayed area
 - thin blue for ready or blocked threads
-- think green for running threads
+- thick green for running threads
 - thick dark green for threads that switch between running/ready/blocked at a time scale below the displayed resolution
 
 Depending on the displayed area and time compression, inactive threads might get collapsed into thin lines.
@@ -151,7 +151,7 @@ You have several options to scroll through the display:
 
 Feeze's GUI uses the Java default font sizes. On some systems (e.g., Fedora
 Linux 42 (Workstation Edition) with OpenJDK 25), the used font is too small. To
-fix this, you may edit the scrip `bin/feeze` and change the line
+fix this, you may edit the script `bin/feeze` and change the line
 
     UI_SCALE=1.0
 
@@ -167,4 +167,4 @@ font size but only the size of the thread bars and other graphical elements.
 
 Have fun!
 
-<!--  LocalWords:  img src feeze eBPF wayland fridi wiktionary fize vijs vis vītis feezes feezing feezed recurse submodules NYI sudo cond pthread uncompress Feeze's OpenJDK -->
+<!--  LocalWords:  img src feeze eBPF Wayland fridi Wiktionary fize vijs vis vītis feezes feezing feezed recurse submodules NYI sudo cond pthread uncompress Feeze's OpenJDK -->

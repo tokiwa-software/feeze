@@ -67,7 +67,7 @@ Depending on how large the project is, you may want to outsource the questioning
 > ### Legal Notice <!-- omit in toc -->
 > When contributing to this project, you must agree that you have authored 100% of the content, that you have the necessary rights to the content and that the content you contribute may be provided under the project license.
 > A checkbox to agree to the [Tokiwa Software Feeze Contributor Agreement](https://github.com/tokiwa-software/feeze/blob/main/CONTRIBUTOR_LICENSE_AGREEMENT.md) will automatically be added to the text describing your pull request. You will have to accept this agreement.
-> Please make sure that your identity is known to the the Feeze team.  In case you prefer to use an anonymous account for your contribution, make sure your identity is known to the Feeze team by sending an email to <info@tokiwa.software>.
+> Please make sure that your identity is known to the Feeze team.  In case you prefer to use an anonymous account for your contribution, make sure your identity is known to the Feeze team by sending an email to <info@tokiwa.software>.
 
 ### Reporting Bugs
 
@@ -127,7 +127,7 @@ This section guides you through submitting an enhancement suggestion for Feeze, 
 Enhancement suggestions are tracked as [GitHub issues](https://github.com/tokiwa-software/feeze/issues).
 
 - Use a **clear and descriptive title** for the issue to identify the suggestion.
-- Provide a **step-by-step description of the suggested enhancement** in as many details as possible.
+- Provide a **step-by-step description of the suggested enhancement** in as much detail as possible.
 - **Describe the current behavior** and **explain which behavior you expected to see instead** and why. At this point you can also tell which alternatives do not work for you.
 - You may want to **include screenshots and videos** which help you demonstrate the steps or point out the part which the suggestion is related to. You can use [this tool](https://www.cockos.com/licecap/) to record videos on macOS and Windows, and [this tool](https://github.com/colinkeenan/silentcast) or [this tool](https://github.com/GNOME/byzanz) on Linux. <!-- this should only be included if the project has a GUI -->
 - **Explain why this enhancement would be useful** to most Feeze users. You may also want to point out the other projects that solved it better and which could serve as inspiration.
@@ -156,11 +156,11 @@ that optional braces `{`/`}` in statements should never be omitted.
 
 #### Work-in-Progress code markers
 
-Code that requires additional work or that may profit from a future enhancements
+Code that requires additional work or that may profit from future enhancements
 should be marked with a comment starting `NYI:` followed by a category, if
 applicable an issue id, and an explanation on what should or could be done to
 improve the code.  For bugs, hacks or otherwise important required work in code
-sections that are otherwise stable, an issue should be created in github.
+sections that are otherwise stable, an issue should be created on GitHub.
 
 The available categories are
 
@@ -168,7 +168,7 @@ The available categories are
 - _BUG_ -- the code is incorrect and needs to be fixed
 - _ENHANCEMENT_ -- the code can be improved (preferably use _OPTIMIZATION_ or _CLEANUP_ if applicable) or new functionality added
 - _OPTIMIZATION_ -- the code could be made more efficient
-- _CLEANUP_ -- the codes’s maintainability could be improved
+- _CLEANUP_ -- the code’s maintainability could be improved
 - _FUTURE PROBLEM_ -- the code works but might need to be changed in the future, e.g., to support an expected change in the OS, CPU architecture, external libraries, etc.
 - _UNDER DEVELOPMENT_ -- the code is being worked on
 - _COMMENT_ -- the code needs better documentation

@@ -69,7 +69,7 @@ class Zoom
 
 
   /**
-   * Create Zoom with intial zoom factor 1.
+   * Create Zoom with initial zoom factor 1.
    */
   Zoom()
   {
@@ -83,7 +83,7 @@ class Zoom
   /**
    * zoom a given integer length l.  This function uses integers and rounds the
    * result to the nearest but never rounds to 0, but to +/-1 instead to avoid
-   * supressing the display of very thin events.
+   * suppressing the display of very thin events.
    *
    * @return the zoomed length
    */
@@ -340,7 +340,7 @@ class Zoom
 
 
   /**
-   * the standard fron
+   * the standard font
    *
    * @return the standard font
    */
@@ -397,7 +397,7 @@ class Zoom
    *
    * @param x the zoomed (!) x coordinate
    *
-   * @param < the zoomed (!) y coordinate
+   * @param y the zoomed (!) y coordinate
    */
   void drawString(Graphics g,
                   Font f,
@@ -415,13 +415,13 @@ class Zoom
    *
    * @param g graphics environment
    *
-   * @param fontSize the (unzooomed) font size
+   * @param fontSize the (unzoomed) font size
    *
    * @param str the string
    *
    * @param x the zoomed (!) x coordinate
    *
-   * @param < the zoomed (!) y coordinate
+   * @param y the zoomed (!) y coordinate
    */
   void drawString(Graphics g,
                   int fontSize,
@@ -442,7 +442,7 @@ class Zoom
    *
    * @param x the zoomed (!) x coordinate
    *
-   * @param < the zoomed (!) y coordinate
+   * @param y the zoomed (!) y coordinate
    */
   void drawString(Graphics g,
                   String str,
@@ -471,7 +471,7 @@ class Zoom
    *
    * @param x the zoomed (!) x coordinate
    *
-   * @param < the zoomed (!) y coordinate
+   * @param y the zoomed (!) y coordinate
    */
   void drawStringR(Graphics g,
                    String str,

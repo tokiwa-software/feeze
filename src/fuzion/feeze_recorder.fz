@@ -1,6 +1,6 @@
 # This file is part of the Feeze scheduling analysis tool.
 #
-# This code is is free software: you can redistribute it and/or modify it under
+# This code is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
 # Foundation, version 3 of the License.
 #
@@ -25,11 +25,11 @@
 
 
 
-# default name of shared memory file, used if not psecified explicity.
+# default name of shared memory file, used if not specified explicitly.
 #
 SHARED_MEM_NAME => "/tmp/feeze_events_recorder_data"
 
-# default size of shared memory, used if not specified explictly.
+# default size of shared memory, used if not specified explicitly.
 #
 SHARED_MEM_SIZE => u64 64 * 1024 * 1024
 LIB_FUZION      => "/lib/libfuzion_rt.so"
@@ -37,7 +37,7 @@ LIB_FUZION      => "/lib/libfuzion_rt.so"
 
 # native function to perform the eBPF events recording.
 #
-# This will not return if start was successufull
+# This will not return if start was successful
 #
 feeze_record(lib_fuzion lm.array u8,
              shmem_size u64,
@@ -89,7 +89,7 @@ get_option(s String, desired String, action String->unit)
     false
 
 
-# call `feeze_record` using shmem name, size and and lib_fuzion from `options.env`.
+# call `feeze_record` using shmem name, size and lib_fuzion from `options.env`.
 #
 record ! options =>
   lm ! ()->
@@ -107,8 +107,8 @@ process_command(str)
   if get_option str  "SHMEM_SIZE" name->
       match name.parse_u64
         l u64 =>
-          if      ! (l %% 4096)      then io.Err.env.println "*** not 4K page ligned value $l for SHMEM_SIZE set by $name" # page aligned
-          else if l < 4096           then io.Err.env.println "*** too small (<4K) value $l for SHMEM_SIZE set by $name"    # not too small
+          if      ! (l %% 4096)      then io.Err.env.println "*** not 4K page-aligned value $l for SHMEM_SIZE set by $name" # page aligned
+          else if l < 4096           then io.Err.env.println "*** too small (<4K) value $l for SHMEM_SIZE set by $name"     # not too small
           else if l >= (u64 1 << 31) then io.Err.env.println "*** ridiculously large value $l for SHMEM_SIZE set by $name"
           else
             options.env.set_shmem_size l
@@ -136,7 +136,7 @@ process_command(str)
     false
 
 
-# In a loop, process command comming from stdin.
+# In a loop, process commands coming from stdin.
 #
 process_commands ! options =>
 

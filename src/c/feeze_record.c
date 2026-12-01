@@ -62,7 +62,7 @@ typedef struct entry entry;
 
 
 /**
- * Format of ths shared memory buffer
+ * Format of the shared memory buffer
  */
 struct  shared_buffer
 {
@@ -226,7 +226,7 @@ struct entry
 #define ENTRY_SIZE 0x10
 
 
-// the sared memory buffer
+// the shared memory buffer
 shared_buffer *shmem = MAP_FAILED;
 
 

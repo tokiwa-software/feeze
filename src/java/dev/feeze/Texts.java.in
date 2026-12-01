@@ -118,7 +118,7 @@ public class Texts extends ANY
 
 
   /**
-   * tool-tip text for Feeze control window`s `sshow data` button
+   * tool-tip text for Feeze control window's `show data` button
    */
   static String SHOW_TOOLTIP = tooltiptext("""
 --DISPLAYING_RECORDED_DATA_TOOLTIP--

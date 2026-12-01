@@ -89,8 +89,8 @@ class PanoramaListener
   /**
    * Set during dragging to suppress mouse clicks.
    */
-  private boolean _supressMouseLeft = false;
-  private boolean _supressMouseRight = false;
+  private boolean _suppressMouseLeft = false;
+  private boolean _suppressMouseRight = false;
 
 
   /**
@@ -117,9 +117,9 @@ class PanoramaListener
    *
    * @param p panorama this will be working on.
    *
-   * @param bCompress button to compress horizonally, may be null.
+   * @param bCompress button to compress horizontally, may be null.
    *
-   * @param bExpand  button to expand horizonally, may be null.
+   * @param bExpand  button to expand horizontally, may be null.
    *
    * @param bZoomIn button to enlarge, may be null.
    *
@@ -231,8 +231,8 @@ class PanoramaListener
               {
                 boolean control   = (e.getModifiers() & InputEvent.CTRL_MASK ) != 0;
                 boolean shift     = (e.getModifiers() & InputEvent.SHIFT_MASK) != 0;
-                boolean rawleft   = SwingUtilities.isLeftMouseButton  (e) && !_supressMouseLeft;
-                boolean rawmiddle = SwingUtilities.isMiddleMouseButton(e) && !_supressMouseRight;
+                boolean rawleft   = SwingUtilities.isLeftMouseButton  (e) && !_suppressMouseLeft;
+                boolean rawmiddle = SwingUtilities.isMiddleMouseButton(e) && !_suppressMouseRight;
                 boolean left      = !control && rawleft;
                 boolean middle    = rawmiddle || (control && rawleft);
                 if (left)
@@ -323,7 +323,7 @@ class PanoramaListener
             boolean middle  = SwingUtilities.isMiddleMouseButton(e) || (control && SwingUtilities.isLeftMouseButton(e));
             if (left)
               {
-                _supressMouseLeft = false;
+                _suppressMouseLeft = false;
                 Component c = e.getComponent();
                 if (c ==  _p)
                   {
@@ -343,7 +343,7 @@ class PanoramaListener
               }
             if (middle)
               {
-                _supressMouseRight = false;
+                _suppressMouseRight = false;
                 Component c = e.getComponent();
                 if (c ==  _p)
                   {
@@ -412,7 +412,7 @@ class PanoramaListener
 
                         _p._viewport.setViewPosition(new Point(new_x, new_y));
 
-                        _supressMouseLeft = true;
+                        _suppressMouseLeft = true;
                       }
                   }
               }
@@ -621,10 +621,10 @@ class PanoramaListener
               _repeatCount = _activeComponent == _autorepeatFor
                 ? Math.min(_repeatCount + 1, 40)
                 : 1;
-              int intervall_ms =  50; // min, time between two draw events-
-              if (delta < intervall_ms || noWaits >= 10)
+              int interval_ms =  50; // minimum time between two draw events
+              if (delta < interval_ms || noWaits >= 10)
                 {
-                  Threads.wait(this, delta < intervall_ms ? intervall_ms-delta : intervall_ms, 0);
+                  Threads.wait(this, delta < interval_ms ? interval_ms-delta : interval_ms, 0);
                   noWaits = 0;
                 }
               else
@@ -653,12 +653,12 @@ class PanoramaListener
                   if (_autorepeat._activeComponent == _compress ||
                       _autorepeat._activeComponent == _expand      )
                     {
-                      _supressMouseLeft = true;
+                      _suppressMouseLeft = true;
                     }
                   if (_autorepeat._activeComponent == _zoom   ||
                       _autorepeat._activeComponent == _unzoom    )
                     {
-                      _supressMouseRight = true;
+                      _suppressMouseRight = true;
                     }
                 }
               delta += System.currentTimeMillis();

@@ -43,7 +43,7 @@ import dev.flang.util.ANY;
 
 
 /**
- * Data recoreded for the Feeze scheduling monitoring tool
+ * Data recorded for the Feeze scheduling monitoring tool
  *
  * @author Fridtjof Siebert (siebert@tokiwa.software)
  */
@@ -93,7 +93,7 @@ class Data extends ANY implements Offsets
   {
     /* NYI: CLEANUP: This requires using java.lang.foreign.MemorySegment, there is no longer a proper way to unmap a MappedByteBuffer.
      *
-    var cleaner = ((sun.nio.ch.DirecBuffer) _b).cleaner();
+    var cleaner = ((sun.nio.ch.DirectBuffer) _b).cleaner();
     if (cleaner != null)
       {
         cleaner.clean();
@@ -108,7 +108,7 @@ class Data extends ANY implements Offsets
   }
 
   /**
-   * Is the event at given position a scheduler event (switch, waking, wakup)?
+   * Is the event at given position a scheduler event (switch, waking, wakeup)?
    *
    * @param at a (legal) index
    */
@@ -317,8 +317,8 @@ class Data extends ANY implements Offsets
 
 
   /**
-   * Get name from entry at using given off and maximum len[ght] and add zero or
-   * more entry of type ENTRY_KIND_MORE_CHARS following at.
+   * Get name from entry at using given off and maximum len[gth] and add zero or
+   * more entries of type ENTRY_KIND_MORE_CHARS following at.
    *
    * @param at an entry index
    *

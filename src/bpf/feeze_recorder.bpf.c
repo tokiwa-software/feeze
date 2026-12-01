@@ -91,8 +91,8 @@ bool ringbuf_out0(struct event *e)
 
 
 /**
- * Write given even to ring buffer, handle overflow and post RB_EVENT_GAP after
- * an overflow had occured.
+ * Write given event to ring buffer, handle overflow and post RB_EVENT_GAP after
+ * an overflow has occurred.
  */
 void ringbuf_out(struct event *e)
 {
@@ -127,9 +127,9 @@ void ringbuf_out(struct event *e)
 
 
 /**
- * sched_switch is a thread switch on a given CPUs. This typically does not
- * directly switch between two arbitray threads, but seems to always switch
- * between thead with tid=0, the swapper, and some real thread.
+ * sched_switch is a thread switch on a given CPU. This typically does not
+ * directly switch between two arbitrary threads, but seems to always switch
+ * between the thread with tid=0, the swapper, and some real thread.
  */
 SEC("tracepoint/sched/sched_switch")
 int on_task_switch(struct trace_event_raw_sched_switch *ctx)
@@ -184,7 +184,7 @@ int on_task_switch(struct trace_event_raw_sched_switch *ctx)
 
 /**
  * waking is if one thread changes a blocked thread into ready. This, however, does not add
- * that thread to any CPUs runqueue yet.
+ * that thread to any CPU's runqueue yet.
  */
 SEC("tracepoint/sched/sched_waking")
 int on_task_waking(struct trace_event_raw_sched_wakeup_template *ctx)
@@ -231,7 +231,7 @@ int on_task_waking(struct trace_event_raw_sched_wakeup_template *ctx)
 
 
 /**
- * wakeup adds a thread to a CPUs runqueue.  This typcialls happens after `sched_waking`, at this point
+ * wakeup adds a thread to a CPU's runqueue.  This typically happens after `sched_waking`, at this point
  * we no longer know what other thread caused us to wake up.
  */
 SEC("tracepoint/sched/sched_wakeup")

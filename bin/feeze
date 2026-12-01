@@ -59,9 +59,9 @@ To set the PATH, you might have to do
 
 or similar."
 
-# output text explaining how to install libgc.so corretly
+# output text explaining how to install libgc.so correctly
 #
-fix_libgc="To install libgc.so, on unbuntu, do
+fix_libgc="To install libgc.so, on Ubuntu, do
 
   > sudo apt-get update
   > sudo apt-get install libgc
